@@ -1,0 +1,799 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Evozep Treino e Dieta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* Layout: misty blue-grey ground, frosted-glass pill cards. Desktop = sidebar + content grid; phone = single column + floating dock. Single light look by choice (brand reference). */
+:root{
+  color-scheme:light;
+  --bg1:#E4ECF3; --bg2:#C7D4E0;
+  --glass:rgba(255,255,255,.52); --glass-2:rgba(255,255,255,.78); --glass-line:rgba(255,255,255,.9);
+  --ink:#1B2632; --ink-2:#4B5A69; --ink-3:#7E8C99;
+  --slate:#33475B; --slate-2:#5B7389; --deep:#1E2A37; --deep-2:#2C3D4F;
+  --mist1:#C9D6E2; --mist2:#9DB0C2;
+  --ok:#2E7A61; --ok-soft:rgba(46,122,97,.12); --alert:#B3502C;
+  --f:"Urbanist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-xl:30px; --r-lg:22px; --r-md:16px;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{font-family:var(--f);font-size:15px;line-height:1.45;color:var(--ink);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 90px,rgba(255,255,255,.18) 90px 92px),linear-gradient(180deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;padding:0 16px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+
+.app{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding-block:28px 40px}
+.glass{background:var(--glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+/* sidebar */
+.side{position:sticky;top:calc(28px + env(safe-area-inset-top,0px));align-self:start;display:flex;flex-direction:column;gap:26px;padding:22px 16px;border-radius:var(--r-xl)}
+.logo{display:flex;align-items:center;gap:10px;padding-left:6px}
+.logo svg{width:140px;height:auto;display:block}
+.mlogo{display:none}
+.mlogo svg{width:118px;height:auto;display:block}
+.logo span{font-weight:700;font-size:22px;letter-spacing:.01em}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;border:0;background:none;padding:11px 12px;border-radius:99px;font-weight:600;color:var(--ink-2);text-align:left}
+.nav button svg{width:20px;height:20px;flex:none}
+.nav button:hover{background:var(--glass-2)}
+.nav button[aria-current="page"]{background:var(--deep);color:#fff}
+.side-sep{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:0 12px}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);padding:0 12px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ink-3)}
+.status.live i{background:var(--ok)}
+
+/* mobile dock */
+.dock{display:none}
+@media (max-width: 980px){
+  .app{grid-template-columns:1fr;padding-block:18px 120px}
+  .side{display:none}
+  .mlogo{display:block;padding-left:2px}
+  .dock{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));gap:6px;padding:7px;border-radius:99px;z-index:15}
+  .dock button{width:52px;height:52px;border-radius:50%;border:0;background:var(--glass-2);display:grid;place-items:center;color:var(--ink-2)}
+  .dock button svg{width:21px;height:21px}
+  .dock button[aria-current="page"]{background:var(--deep);color:#fff}
+}
+
+main{min-width:0;display:flex;flex-direction:column;gap:22px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hello h1{font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.15}
+.hello h1 b{font-weight:700}
+.hello p{margin:2px 0 0;color:var(--ink-2)}
+.who{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 14px;border-radius:99px}
+.who label{font-size:12px;color:var(--ink-3);font-weight:600}
+.who select{border:0;background:none;font-weight:700;max-width:150px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sec-h h2{font-size:20px;font-weight:600}
+.sec-h small{color:var(--ink-3);font-weight:600}
+
+/* week picker */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{border:1px solid var(--glass-line);background:var(--glass);border-radius:99px;padding:10px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.day span{font-size:13px;font-weight:600;color:var(--ink-2)}
+.day b{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.day em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);height:12px}
+.day[aria-pressed="true"]{background:var(--glass-2);border:1.5px solid var(--slate-2)}
+.day[aria-pressed="true"] b{background:var(--deep);color:#fff}
+
+/* hero cards (dark, photographic feel) */
+.hero{position:relative;overflow:hidden;border-radius:var(--r-xl);color:#fff;background:radial-gradient(120% 90% at 85% 10%,#7A91A6 0%,#4C6378 40%,#22303F 100%);min-height:230px;display:flex}
+.hero .art{position:absolute;right:-2%;bottom:0;width:62%;max-width:100%;height:100%;opacity:.95}
+.hero .art svg{width:100%;height:100%}
+.hero .in{position:relative;z-index:1;padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:flex-end;max-width:62%}
+.hero h2{font-size:clamp(26px,3.2vw,36px);font-weight:400;line-height:1.08}
+.hero h2 b{font-weight:700}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.hchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+.hchip svg{width:14px;height:14px}
+.go{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-go{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:6px 18px 6px 6px;background:rgba(255,255,255,.92);color:var(--deep);font-weight:700}
+.btn-go i{width:38px;height:38px;border-radius:50%;background:var(--slate-2);color:#fff;display:grid;place-items:center;font-style:normal}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:12px 18px;font-weight:600}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.big{font-size:34px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.big b{font-weight:700}
+.bar{height:8px;border-radius:99px;background:rgba(30,42,55,.1);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--deep);border-radius:99px;transition:width .3s}
+.next{display:flex;align-items:center;gap:12px}
+
+/* plan cards row */
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.plan{position:relative;border:0;padding:0;border-radius:var(--r-lg);overflow:hidden;height:170px;text-align:left;color:#fff;background:linear-gradient(160deg,var(--mist1),var(--mist2))}
+.plan .art{position:absolute;inset:0}
+.plan .art svg{width:100%;height:100%}
+.plan .chips{position:absolute;top:12px;left:12px}
+.plan .chips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.55);color:var(--deep);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.plan strong{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;font-size:17px;font-weight:700;background:linear-gradient(transparent,rgba(20,30,40,.75))}
+
+/* treino page */
+.dayseg{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--glass-line);background:var(--glass);border-radius:99px;padding:9px 16px;font-weight:600;color:var(--ink-2)}
+.pill[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pill.add{background:none;border:1.5px dashed var(--mist2)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.about p{margin:0;color:var(--ink-2)}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}
+.gchips span{font-size:13px;font-weight:600;padding:7px 14px;border-radius:99px;background:var(--glass-2);border:1px solid var(--glass-line)}
+.list{display:flex;flex-direction:column;gap:10px}
+.ex-row{display:grid;grid-template-columns:22px 64px minmax(0,1fr) 30px;gap:12px;align-items:center;padding:10px 14px 10px 12px;border-radius:var(--r-lg);border:1px solid var(--glass-line);background:var(--glass);text-align:left;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ex-row:hover{background:var(--glass-2)}
+.ex-row[aria-current="true"]{border:1.5px solid var(--slate-2);background:var(--glass-2)}
+.ex-row .n{font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:center}
+.thumb{width:64px;height:52px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,var(--mist1),var(--mist2))}
+.thumb svg{width:100%;height:100%;display:block}
+.ex-row strong{display:block;font-size:16px;font-weight:700}
+.ex-row small{color:var(--ink-2);font-size:13px}
+.st{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--mist2);display:grid;place-items:center;color:transparent;font-size:14px;font-weight:800}
+.st.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+
+.detail{border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;position:sticky;top:calc(28px + env(safe-area-inset-top,0px))}
+.detail .fig{background:linear-gradient(170deg,var(--mist1),var(--mist2));padding:18px 16px 8px;position:relative}
+.detail .fig svg{display:block;width:100%;height:auto}
+.detail .cap{display:flex;justify-content:space-around;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-2);padding-top:6px}
+.detail .body{padding:20px;display:flex;flex-direction:column;gap:14px}
+.detail h3{font-size:26px;font-weight:400;line-height:1.1}
+.detail h3 b{font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nums div{background:var(--glass-2);border:1px solid var(--glass-line);border-radius:var(--r-md);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.nums b{font-size:22px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nums small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.how{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.how li{display:grid;grid-template-columns:26px 1fr;gap:10px;color:var(--ink-2);counter-increment:s}
+.how li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.note{border-radius:var(--r-md);padding:12px 14px;background:rgba(51,71,91,.08);border:1px solid rgba(51,71,91,.15)}
+.note b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.btn-main{border:0;border-radius:99px;padding:15px 20px;background:var(--deep);color:#fff;font-weight:700;font-size:16px}
+.btn-main.ok{background:var(--ok)}
+.btn-main:disabled{background:rgba(30,42,55,.18);color:var(--ink-3);cursor:default}
+.back{display:none}
+
+@media (max-width: 980px){
+  .split{grid-template-columns:1fr}
+  .detail-wrap{position:fixed;inset:0;z-index:25;background:linear-gradient(180deg,var(--bg1),var(--bg2));overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+  .detail-wrap[data-open="false"]{display:none}
+  .detail{position:static}
+  .back{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--glass-2);border-radius:99px;padding:10px 16px;font-weight:700;margin-bottom:12px}
+}
+
+/* dieta */
+.hero.diet{background:radial-gradient(120% 90% at 85% 10%,#8EA3B6 0%,#566D82 45%,#25323F 100%)}
+.foodart{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,auto);gap:10px}
+.foodart span{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;box-shadow:0 10px 30px rgba(10,20,30,.25)}
+.foodart span:nth-child(2){transform:translateY(24px)}
+.foodart span:nth-child(3){transform:translateX(30px)}
+.foodart svg{width:56px;height:56px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:var(--r-lg);overflow:hidden}
+.stats div{padding:16px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.stats div+div{border-left:1px solid var(--glass-line)}
+.stats b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.stats small{color:var(--ink-3);font-weight:600;font-size:12px}
+.meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.meal{border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:12px}
+.meal-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.meal-h strong{font-size:17px}
+.time{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--deep);color:#fff;font-variant-numeric:tabular-nums}
+.time.now{background:var(--slate-2)}
+.food{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center}
+.fi{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.fi svg{width:34px;height:34px}
+.food strong{display:block;font-size:15px}
+.food span{font-size:13px;color:var(--ink-2)}
+
+/* personal */
+.pgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{border-radius:var(--r-xl);padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.in{width:100%;min-width:0;border:1px solid var(--glass-line);background:rgba(255,255,255,.7);border-radius:14px;padding:10px 12px}
+.in:focus{outline:none;border-color:var(--slate-2);background:#fff}
+.in.big{font-weight:700;font-size:16px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:99px;align-self:flex-start}
+.tabs button{border:0;background:none;padding:9px 18px;border-radius:99px;font-weight:700;color:var(--ink-2)}
+.tabs button[aria-pressed="true"]{background:var(--deep);color:#fff}
+.ed{display:grid;grid-template-columns:64px minmax(0,1fr) 30px;gap:12px;padding:12px;border-radius:var(--r-lg);background:rgba(255,255,255,.45);border:1px solid var(--glass-line);align-items:start}
+.ed .nm{font-weight:700}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.g3 .in,.ed .obs{padding:7px 10px;font-size:14px}
+.ed .obs{margin-top:6px}
+.x{border:0;background:none;width:30px;height:30px;border-radius:50%;color:var(--ink-3);font-size:18px;line-height:1}
+.x:hover{background:#fff;color:var(--alert)}
+.done{font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap}
+.add{border:1.5px dashed var(--mist2);background:none;border-radius:var(--r-lg);padding:13px;font-weight:700;color:var(--ink-2)}
+.add:hover{border-color:var(--slate);color:var(--slate)}
+.meal-ed{padding:14px;border-radius:var(--r-lg);background:rgba(255,255,255,.45);border:1px solid var(--glass-line);display:flex;flex-direction:column;gap:10px}
+.meal-ed .mh{display:grid;grid-template-columns:minmax(0,1fr) 110px 30px;gap:6px;align-items:center}
+.frow{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,120px) 30px;gap:8px;align-items:center}
+.frow .fi{width:40px;height:40px}.frow .fi svg{width:30px;height:30px}
+.frow .in{padding:7px 10px;font-size:14px}
+.newal{display:flex;gap:8px}
+.savebar{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;border-radius:99px;padding:8px 8px 8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.savebar span{font-size:14px;color:var(--ink-2);font-weight:600}
+@media (max-width: 980px){
+  .pgrid{grid-template-columns:1fr}
+  .savebar{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width: 640px){
+  .grid2,.meals{grid-template-columns:1fr}
+  .hero{min-height:260px}
+  .hero .in{max-width:100%;padding:20px}
+  .hero .art{width:78%;opacity:.55}
+  .foodart{opacity:.35;right:-10px}
+  .week{gap:4px}.day b{width:32px;height:32px;font-size:14px}.day span{font-size:12px}
+  .frow{grid-template-columns:40px minmax(0,1fr) 30px}
+  .frow .in{grid-column:2/3}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.empty{border:1.5px dashed var(--mist2);border-radius:var(--r-lg);padding:26px 18px;text-align:center;color:var(--ink-2)}
+
+/* sheet + toast */
+.sheet-bg{position:fixed;inset:0;background:rgba(20,30,40,.35);display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:16px}
+.sheet{background:var(--bg1);border-radius:28px;max-width:640px;width:100%;max-height:82vh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center}
+.sheet-h h3{font-size:24px;font-weight:400}.sheet-h h3 b{font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pick button{border:1px solid var(--glass-line);background:var(--glass-2);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.pick button:hover{border-color:var(--slate-2)}
+.pick .thumb{width:100%;height:80px}
+.pick .fi{width:60px;height:60px}.pick .fi svg{width:44px;height:44px}
+.pick b{font-size:14px}.pick small{color:var(--ink-3);font-size:12px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:99px;font-weight:600;z-index:40;max-width:calc(100% - 32px);text-align:center}
+.ph{width:100%;height:100%;object-fit:cover;display:block}
+.fi,.foodart span{overflow:hidden}
+.thumb .ph{object-position:center 30%}
+.hero .art .ph{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+.plan .art .ph{position:absolute;inset:0}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photos.one{grid-template-columns:1fr}
+.photos figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.photos .ph,.photos figure>svg{aspect-ratio:4/5;height:auto;border-radius:18px;background:rgba(255,255,255,.35)}
+.photos.one .ph,.photos.one figure>svg{aspect-ratio:4/3}
+.photos figcaption{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--deep-2);text-align:center}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.libcard{border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--glass-line);background:var(--glass)}
+.libcard:hover{background:var(--glass-2)}
+.libcard .pic{aspect-ratio:4/3;background:linear-gradient(160deg,var(--mist1),var(--mist2));position:relative;overflow:hidden;display:grid;place-items:center}
+.libcard .pic>svg{width:100%;height:100%}
+.libcard .pic.food>svg{width:58%;height:58%}
+.libcard .badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--deep)}
+.libcard .b{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.libcard strong{font-size:15px}
+.libcard small{color:var(--ink-3);font-weight:600}
+.libbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.info{font-size:14px;color:var(--ink-2);padding:12px 16px;border-radius:var(--r-md);background:rgba(255,255,255,.4);border:1px solid var(--glass-line)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slot{display:flex;flex-direction:column;gap:8px;min-width:0}
+.slot .pv{aspect-ratio:4/3;border-radius:18px;border:1.5px dashed var(--mist2);overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.5);color:var(--ink-3);font-size:13px;text-align:center}
+.slot .pv svg{width:100%;height:100%}
+.slot .btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn-sm{border:1px solid var(--glass-line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;position:relative}
+.btn-sm:focus-within{outline:2px solid var(--slate);outline-offset:2px}
+.btn-sm.danger{color:var(--alert)}
+.vh{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.foot{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.foot .r{display:flex;gap:8px;margin-left:auto}
+@media (max-width:640px){.slots{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <aside class="side glass" aria-label="Menu">
+    <div class="logo" id="logo"><svg viewBox="0 0 288.8 71.44" role="img" aria-label="Evozep"><path fill="#9db0c2" d="M.52,50.15c5.62,12.54,18.2,21.29,32.84,21.29,10.16,0,19.32-4.22,25.86-11,2.85-2.96.83-7.89-3.29-7.89h-4.23c-1.08,0-2.13.37-2.95,1.07-4.15,3.53-9.51,5.67-15.39,5.67-8.03,0-15.14-3.97-19.45-10.06-2.18-3.07-.01-7.33,3.76-7.33h10.4c2.45,0,4.48-1.91,4.62-4.36.04-.68.06-1.36.06-2.05s-.02-1.33-.06-1.99c-.14-2.45-2.17-4.37-4.62-4.37l-12.57-.02h0s-.33-.01-.33-.01c-2.56,0-4.63,2.07-4.63,4.63v3.49c0,1.27-.52,2.43-1.36,3.27-.83.83-1.99,1.35-3.27,1.35-4.27,0-7.13,4.41-5.39,8.31Z"/><path fill="#9db0c2" d="M67.91,21.29C62.29,8.75,49.71,0,35.07,0,24.91,0,15.75,4.22,9.21,11c-2.85,2.96-.83,7.89,3.29,7.89h4.23c1.08,0,2.13-.37,2.95-1.07,4.15-3.53,9.51-5.67,15.39-5.67,8.03,0,15.14,3.97,19.45,10.06,2.18,3.07.01,7.33-3.76,7.33h-10.4c-2.45,0-4.48,1.91-4.62,4.36-.04.68-.06,1.36-.06,2.05s.02,1.33.06,1.99c.14,2.45,2.17,4.37,4.62,4.37l12.57.02h0s.33.01.33.01c2.56,0,4.63-2.07,4.63-4.63v-3.49c0-1.27.52-2.43,1.36-3.27.83-.83,1.99-1.35,3.27-1.35,4.27,0,7.13-4.41,5.39-8.31Z"/><path fill="#1e2a37" d="M98.36,56.12c-2.97,0-5.68-.77-8.13-2.29-2.44-1.53-4.39-3.58-5.85-6.16-1.45-2.57-2.18-5.42-2.18-8.55,0-2.37.42-4.58,1.26-6.64.84-2.06,2-3.87,3.47-5.43,1.48-1.56,3.19-2.78,5.15-3.67,1.96-.88,4.05-1.32,6.27-1.32,2.48,0,4.75.51,6.82,1.53,2.07,1.02,3.83,2.43,5.3,4.23,1.46,1.8,2.54,3.87,3.23,6.2.69,2.34.89,4.82.61,7.45h-24.91c.28,1.49.82,2.83,1.63,4.02.81,1.2,1.84,2.14,3.1,2.83s2.67,1.04,4.22,1.07c1.64,0,3.13-.41,4.47-1.23,1.35-.82,2.45-1.95,3.31-3.39l6.82,1.58c-1.29,2.86-3.24,5.21-5.85,7.03-2.61,1.82-5.53,2.73-8.76,2.73ZM89.19,36.35h18.35c-.22-1.55-.76-2.96-1.63-4.22-.87-1.26-1.96-2.26-3.26-3-1.3-.74-2.73-1.11-4.28-1.11s-2.95.37-4.25,1.1c-1.3.73-2.38,1.73-3.23,2.99-.85,1.26-1.42,2.68-1.7,4.25Z"/><path fill="#1e2a37" d="M136.68,55.28h-8.63l-11.79-32.37h7.17l8.92,24.62,8.95-24.62h7.14l-11.76,32.37Z"/><path fill="#1e2a37" d="M166.41,56.12c-2.97,0-5.68-.77-8.13-2.29-2.44-1.53-4.39-3.58-5.85-6.16s-2.18-5.42-2.18-8.55c0-2.37.42-4.58,1.26-6.64.84-2.06,2-3.87,3.47-5.43,1.48-1.56,3.19-2.78,5.15-3.67,1.96-.88,4.05-1.32,6.27-1.32,2.97,0,5.68.76,8.13,2.29,2.44,1.53,4.39,3.59,5.85,6.17,1.45,2.58,2.18,5.45,2.18,8.59,0,2.35-.42,4.55-1.26,6.59-.84,2.05-2,3.85-3.47,5.41-1.48,1.56-3.19,2.78-5.14,3.67-1.95.88-4.04,1.32-6.28,1.32ZM166.41,49.4c1.79,0,3.39-.47,4.81-1.42,1.42-.95,2.55-2.2,3.38-3.76.83-1.56,1.24-3.26,1.24-5.09s-.43-3.6-1.28-5.17c-.85-1.57-1.99-2.83-3.41-3.76-1.42-.94-3.01-1.41-4.75-1.41s-3.37.47-4.8,1.42c-1.43.95-2.56,2.21-3.39,3.78-.83,1.57-1.24,3.29-1.24,5.14s.43,3.65,1.29,5.2c.86,1.55,2.01,2.78,3.44,3.7,1.43.92,3,1.37,4.7,1.37Z"/><path fill="#1e2a37" d="M213.58,29.7l-17.96,18.87h17.96v6.72h-27.59v-6.72l17.96-18.87h-17.96v-6.72h27.59v6.72Z"/><path fill="#1e2a37" d="M233.68,56.12c-2.97,0-5.68-.77-8.13-2.29-2.44-1.53-4.39-3.58-5.85-6.16-1.45-2.57-2.18-5.42-2.18-8.55,0-2.37.42-4.58,1.26-6.64.84-2.06,2-3.87,3.47-5.43,1.48-1.56,3.19-2.78,5.15-3.67,1.96-.88,4.05-1.32,6.27-1.32,2.48,0,4.75.51,6.82,1.53,2.07,1.02,3.83,2.43,5.3,4.23,1.46,1.8,2.54,3.87,3.23,6.2.69,2.34.89,4.82.61,7.45h-24.91c.28,1.49.82,2.83,1.63,4.02.81,1.2,1.84,2.14,3.1,2.83,1.26.69,2.67,1.04,4.22,1.07,1.64,0,3.13-.41,4.47-1.23,1.35-.82,2.45-1.95,3.31-3.39l6.82,1.58c-1.29,2.86-3.24,5.21-5.85,7.03-2.61,1.82-5.52,2.73-8.76,2.73ZM224.5,36.35h18.35c-.22-1.55-.76-2.96-1.63-4.22s-1.96-2.26-3.26-3c-1.3-.74-2.73-1.11-4.28-1.11s-2.95.37-4.25,1.1c-1.3.73-2.38,1.73-3.23,2.99-.85,1.26-1.42,2.68-1.7,4.25Z"/><path fill="#1e2a37" d="M261.72,71.44h-6.72V22.97h6.72v4.75c1.08-1.66,2.46-3,4.14-4.04,1.68-1.03,3.66-1.55,5.94-1.55s4.55.44,6.61,1.32c2.06.88,3.86,2.11,5.41,3.67,1.55,1.56,2.77,3.37,3.65,5.41.88,2.05,1.32,4.24,1.32,6.59s-.44,4.56-1.32,6.62c-.88,2.07-2.1,3.88-3.65,5.44-1.55,1.56-3.36,2.78-5.41,3.67-2.06.88-4.26,1.32-6.61,1.32s-4.26-.52-5.94-1.57-3.06-2.39-4.14-4.02v20.84ZM271.74,28.63c-1.87,0-3.52.47-4.94,1.42-1.42.95-2.53,2.21-3.33,3.8-.8,1.58-1.2,3.34-1.2,5.28s.4,3.71,1.2,5.3c.8,1.59,1.91,2.86,3.33,3.81,1.42.95,3.07,1.42,4.94,1.42s3.55-.47,5.11-1.41,2.79-2.2,3.72-3.8c.93-1.59,1.39-3.37,1.39-5.33s-.46-3.67-1.37-5.27c-.92-1.59-2.15-2.86-3.7-3.81-1.55-.95-3.26-1.42-5.14-1.42Z"/></svg></div>
+    <nav class="nav" id="side-nav"></nav>
+    <div class="status" id="status"><i></i><span>Demonstração</span></div>
+  </aside>
+  <div class="mlogo" id="mlogo"></div>
+  <main id="main"></main>
+</div>
+<nav class="dock glass" id="dock" aria-label="Menu"></nav>
+<div id="sheet-root"></div>
+<div id="toast-root"></div>
+
+<script>
+/* ---------- Icons ---------- */
+const I={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  treino:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></svg>',
+  dieta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v6M9 3v6M17 21V3c-2 1-3 4-3 8h3"/></svg>',
+  personal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>'
+};
+I.biblioteca='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';
+const NAV=[["home","Início"],["treino","Treino"],["dieta","Dieta"],["personal","Personal"],["biblioteca","Biblioteca"]];
+
+/* ---------- Exercise library (poses: início → fim) ---------- */
+const LIB={
+  agachamento:{nome:"Agachamento livre",grupo:"Pernas",eq:"barra",
+    a:{h:[60,13],s:[60,23],e:[50,30],m:[57,22],p:[60,50],k:[61,67],f:[60,83],bar:[60,21]},
+    b:{h:[66,27],s:[62,36],e:[52,42],m:[58,35],p:[44,58],k:[66,60],f:[60,83],bar:[61,34]},
+    dicas:["Pés na largura dos ombros, pontas levemente para fora","Desça levando o quadril para trás, joelhos na direção dos pés","Coluna neutra e peito aberto; suba empurrando o chão"]},
+  supino:{nome:"Supino reto",grupo:"Peito",eq:"barra",bench:[18,58,64,6],
+    a:{h:[22,52],s:[32,55],e:[33,41],m:[32,27],p:[66,55],k:[80,60],f:[86,83],bar:[32,26]},
+    b:{h:[22,52],s:[32,55],e:[44,61],m:[34,46],p:[66,55],k:[80,60],f:[86,83],bar:[34,45]},
+    dicas:["Escápulas encaixadas e pés firmes no chão","Desça a barra até a linha do peito, cotovelos a cerca de 45°","Empurre para cima sem tirar o quadril do banco"]},
+  remada:{nome:"Remada curvada",grupo:"Costas",eq:"barra",
+    a:{h:[34,26],s:[42,33],e:[42,47],m:[43,61],p:[68,46],k:[70,64],f:[66,83],bar:[43,62]},
+    b:{h:[34,26],s:[42,33],e:[56,36],m:[48,48],p:[68,46],k:[70,64],f:[66,83],bar:[48,49]},
+    dicas:["Tronco inclinado e joelhos levemente flexionados","Puxe a barra em direção ao umbigo","Costas retas durante todo o movimento"]},
+  puxada:{nome:"Puxada frontal",grupo:"Costas",eq:"puxador",bench:[48,64,24,5],
+    a:{h:[60,27],s:[60,37],e:[62,20],m:[62,7],p:[60,62],k:[78,62],f:[78,83]},
+    b:{h:[60,27],s:[60,37],e:[70,50],m:[63,33],p:[60,62],k:[78,62],f:[78,83]},
+    dicas:["Pegada um pouco mais aberta que os ombros","Puxe a barra até a altura do queixo, peito aberto","Volte devagar até estender os braços"]},
+  desenvolvimento:{nome:"Desenvolvimento com halteres",grupo:"Ombros",eq:"halter",bench:[48,62,24,5],
+    a:{h:[60,24],s:[60,34],e:[70,40],m:[66,27],p:[60,60],k:[78,60],f:[78,83]},
+    b:{h:[60,24],s:[60,34],e:[66,20],m:[63,7],p:[60,60],k:[78,60],f:[78,83]},
+    dicas:["Costas apoiadas no banco","Empurre os halteres acima da cabeça sem travar os cotovelos","Desça até a altura das orelhas"]},
+  rosca:{nome:"Rosca direta",grupo:"Bíceps",eq:"halter",
+    a:{h:[60,13],s:[60,23],e:[61,38],m:[63,53],p:[60,50],k:[60,67],f:[60,83]},
+    b:{h:[60,13],s:[60,23],e:[61,38],m:[55,26],p:[60,50],k:[60,67],f:[60,83]},
+    dicas:["Cotovelos colados ao corpo","Suba sem balançar o tronco","Desça devagar, controlando o peso"]},
+  afundo:{nome:"Afundo",grupo:"Pernas",eq:null,
+    a:{h:[60,12],s:[60,22],e:[61,35],m:[62,47],p:[60,48],k:[67,65],f:[70,83],k2:[53,65],f2:[48,83]},
+    b:{h:[60,22],s:[60,32],e:[61,45],m:[62,57],p:[60,58],k:[78,60],f:[78,83],k2:[58,80],f2:[42,83]},
+    dicas:["Passo largo à frente, tronco ereto","Desça até o joelho de trás quase tocar o chão","Joelho da frente alinhado com o pé"]},
+  elevacao:{nome:"Elevação pélvica",grupo:"Glúteos",eq:null,
+    a:{h:[16,76],s:[26,78],e:[38,81],m:[50,81],p:[54,78],k:[68,60],f:[78,82]},
+    b:{h:[16,74],s:[26,76],e:[38,81],m:[50,81],p:[56,62],k:[76,60],f:[78,82]},
+    dicas:["Pés apoiados perto do quadril","Suba o quadril contraindo os glúteos","Segure 1 segundo no alto e desça controlando"]},
+  prancha:{nome:"Prancha",grupo:"Abdômen",eq:null,single:true,
+    a:{h:[19,58],s:[28,62],e:[28,82],m:[40,82],p:[60,72],k:[77,77],f:[95,82]},
+    dicas:["Antebraços logo abaixo dos ombros","Corpo alinhado da cabeça aos pés","Contraia abdômen e glúteos; não deixe o quadril cair"]}
+};
+const DARK={fig:"#16212C",fig2:"rgba(22,33,44,.45)",acc:"#16212C",floor:"rgba(255,255,255,.45)",bench:"rgba(22,33,44,.55)",w:1.25};
+const HERO={fig:"rgba(12,20,28,.92)",fig2:"rgba(12,20,28,.5)",acc:"rgba(12,20,28,.92)",floor:"rgba(255,255,255,.22)",bench:"rgba(12,20,28,.6)",w:1.45};
+const L=(a,b,c,w)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function frame(ex,P,dx,o){
+  const w=o.w; let g=`<g transform="translate(${dx} 0)">`;
+  g+=`<line x1="2" y1="85.5" x2="118" y2="85.5" stroke="${o.floor}" stroke-width="1.5"/>`;
+  if(ex.bench){const [x,y,bw,bh]=ex.bench;g+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="${o.bench}"/><line x1="${x+6}" y1="${y+bh}" x2="${x+6}" y2="85" stroke="${o.bench}" stroke-width="3"/><line x1="${x+bw-6}" y1="${y+bh}" x2="${x+bw-6}" y2="85" stroke="${o.bench}" stroke-width="3"/>`}
+  if(ex.eq==="puxador")g+=`<line x1="${P.m[0]}" y1="0" x2="${P.m[0]}" y2="${P.m[1]}" stroke="${o.bench}" stroke-width="1.2"/>`;
+  if(P.k2)g+=L(P.p,P.k2,o.fig2,5.5*w)+L(P.k2,P.f2,o.fig2,5*w);
+  g+=L(P.s,P.p,o.fig,7*w)+L(P.p,P.k,o.fig,6*w)+L(P.k,P.f,o.fig,5.2*w)+L(P.s,P.e,o.fig,4.6*w)+L(P.e,P.m,o.fig,4.2*w);
+  g+=`<circle cx="${P.h[0]}" cy="${P.h[1]}" r="${6*Math.min(w,1.2)}" fill="${o.fig}"/>`;
+  if(ex.eq==="barra"&&P.bar)g+=`<circle cx="${P.bar[0]}" cy="${P.bar[1]}" r="8" fill="${o.acc}"/><circle cx="${P.bar[0]}" cy="${P.bar[1]}" r="2.2" fill="#C9D6E2"/>`;
+  if(ex.eq==="halter")g+=`<rect x="${P.m[0]-6.5}" y="${P.m[1]-3.5}" width="13" height="7" rx="2.5" fill="${o.acc}"/>`;
+  if(ex.eq==="puxador")g+=`<rect x="${P.m[0]-8}" y="${P.m[1]-3}" width="16" height="6" rx="3" fill="${o.acc}"/>`;
+  return g+"</g>";
+}
+function exArt(id,mode){
+  const ex=LIB[id]; if(!ex)return "";
+  if(mode==="thumb")return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${frame(ex,ex.b||ex.a,0,DARK)}</svg>`;
+  if(mode==="hero")return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${frame(ex,ex.b||ex.a,0,HERO)}</svg>`;
+  if(mode==="card")return `<svg viewBox="-10 -6 140 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${frame(ex,ex.b||ex.a,0,DARK)}</svg>`;
+  if(ex.single)return `<svg viewBox="0 0 120 90" role="img" aria-label="${ex.nome}: posição correta">${frame(ex,ex.a,0,DARK)}</svg>`;
+  return `<svg viewBox="0 0 250 90" role="img" aria-label="${ex.nome}: posição inicial e final">${frame(ex,ex.a,0,DARK)}<path d="M118 44h12m-5-5 5 5-5 5" stroke="#1E2A37" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${frame(ex,ex.b,130,DARK)}</svg>`;
+}
+
+/* ---------- Foods ---------- */
+const bowl=c=>c+'<path d="M7 26h34a17 14 0 0 1-34 0z" fill="#E6EDEF" stroke="#B5C3C8" stroke-width="1.5"/>';
+const mound=(f,d)=>`<path d="M9 27c2-11 28-11 30 0z" fill="${f}"/><circle cx="18" cy="22" r="1.4" fill="${d}"/><circle cx="25" cy="20" r="1.4" fill="${d}"/><circle cx="31" cy="23" r="1.4" fill="${d}"/><circle cx="22" cy="25" r="1.4" fill="${d}"/>`;
+const FOODS={
+  ovo:{nome:"Ovo",q:"2 unidades",svg:'<ellipse cx="24" cy="25" rx="13" ry="16" fill="#FFF8EC" stroke="#E0D2B8" stroke-width="1.5"/><circle cx="24" cy="28" r="6.5" fill="#F5B524"/>'},
+  frango:{nome:"Frango grelhado",q:"120 g",svg:'<path d="M30 9c7 0 11 6 8 13s-9 9-14 7l-8 8a3 3 0 1 1-4-1 3 3 0 1 1-1-4l8-8c-2-5 1-15 11-15z" fill="#C9772F"/><path d="M30 13c4 0 6 3 5 7" stroke="#E7A764" stroke-width="2.5" fill="none" stroke-linecap="round"/>'},
+  peixe:{nome:"Peixe",q:"120 g",svg:'<path d="M7 24c6-9 19-10 27 0-8 10-21 9-27 0z" fill="#7FA6B8"/><path d="M33 24l9-7v14z" fill="#5E879A"/><circle cx="13" cy="23" r="1.7" fill="#1D2B33"/>'},
+  arroz:{nome:"Arroz",q:"4 colheres",svg:bowl(mound("#FBFAF3","#D8D2C0"))},
+  feijao:{nome:"Feijão",q:"1 concha",svg:bowl(mound("#5B2E22","#8A4C38"))},
+  aveia:{nome:"Aveia",q:"2 colheres",svg:bowl(mound("#E3C98F","#C49F55"))},
+  salada:{nome:"Salada verde",q:"à vontade",svg:bowl('<circle cx="16" cy="23" r="6" fill="#5BAA4A"/><circle cx="25" cy="19" r="7" fill="#7CC36A"/><circle cx="32" cy="23" r="5.5" fill="#3E8C3A"/><circle cx="22" cy="24" r="3" fill="#E2483B"/>')},
+  batata:{nome:"Batata-doce",q:"100 g",svg:'<ellipse cx="23" cy="26" rx="17" ry="9" transform="rotate(-25 23 26)" fill="#9C4F38"/><ellipse cx="37" cy="19" rx="4" ry="6.5" transform="rotate(-25 37 19)" fill="#F29A52"/>'},
+  pao:{nome:"Pão integral",q:"1 fatia",svg:'<path d="M9 22c0-7 6-10 15-10s15 3 15 10v16H9z" fill="#B9793E"/><path d="M13 23c0-5 4-7 11-7s11 2 11 7v12H13z" fill="#EFD6A8"/>'},
+  banana:{nome:"Banana",q:"1 unidade",svg:'<path d="M10 15c2 15 14 23 28 19l2-3c-12 2-22-5-25-17z" fill="#F4C93B" stroke="#C99A1B" stroke-width="1.2"/><path d="M10 15l-1-4" stroke="#6B5320" stroke-width="2.5" stroke-linecap="round"/>'},
+  maca:{nome:"Maçã",q:"1 unidade",svg:'<path d="M24 16c-6-4-14 0-14 9 0 8 6 15 10 14 2 0 3-1 4-1s2 1 4 1c4 1 10-6 10-14 0-9-8-13-14-9z" fill="#D9363E"/><path d="M24 16c0-4 2-6 4-7" stroke="#6B4423" stroke-width="2" fill="none"/><path d="M26 12c3-3 7-2 8 0-3 2-6 2-8 0z" fill="#5BAA4A"/>'},
+  iogurte:{nome:"Iogurte natural",q:"1 pote",svg:'<path d="M13 16h22l-3 22H16z" fill="#FFFFFF" stroke="#C3CDD2" stroke-width="1.5"/><rect x="11" y="12" width="26" height="5" rx="2" fill="#E9708A"/><path d="M16 24h16" stroke="#E9708A" stroke-width="2"/>'}
+};
+/* ---------- Library: built-ins + the personal's own items with photos ---------- */
+const ICON_EX='<svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="#1E2A37" stroke-width="5" stroke-linecap="round" opacity=".5" fill="none"><path d="M42 33v24M34 38v14M78 33v24M86 38v14M42 45h36"/></g></svg>';
+const ICON_FOOD='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#9DB0C2" stroke-width="3"/><circle cx="24" cy="24" r="8" fill="#C9D6E2"/></svg>';
+const srcOf=f=>S.local[f]||("/_blob/"+f);
+const img=(f,alt)=>`<img class="ph" src="${esc(srcOf(f))}" alt="${esc(alt||"")}" loading="lazy" onerror="this.style.visibility='hidden'">`;
+function exInfo(id){const b=LIB[id],o=S.lib[id];if(!b&&!o)return {nome:"Exercício removido",grupo:"",dicas:[],missing:true};
+  const d=o&&Array.isArray(o.dicas)&&o.dicas.filter(Boolean).length?o.dicas.filter(Boolean):(b?b.dicas:[]);
+  return {...(b||{}),...(o||{}),nome:(o&&o.nome)||(b&&b.nome)||"",grupo:(o&&o.grupo)||(b&&b.grupo)||"",dicas:d,builtin:!!b,custom:!b}}
+function foodInfo(id){const b=FOODS[id],o=S.lib[id];if(!b&&!o)return {nome:"Alimento removido",q:"",missing:true};
+  return {...(b||{}),...(o||{}),nome:(o&&o.nome)||(b&&b.nome)||"",q:(o&&o.q)||(b&&b.q)||"",builtin:!!b,custom:!b}}
+const byName=(a,b)=>(S.lib[a].nome||"").localeCompare(S.lib[b].nome||"");
+const exIds=()=>[...Object.keys(LIB),...Object.keys(S.lib).filter(k=>!LIB[k]&&S.lib[k].tipo==="ex").sort(byName)];
+const foodIds=()=>[...Object.keys(FOODS),...Object.keys(S.lib).filter(k=>!FOODS[k]&&S.lib[k].tipo==="food").sort(byName)];
+function exSvg(id,mode){
+  if(!id)return "";
+  const i=exInfo(id);
+  if(i.foto){
+    if(mode)return img(i.foto,i.nome);
+    if(i.fotoFim)return `<div class="photos"><figure>${img(i.foto,i.nome+": início")}<figcaption>Início</figcaption></figure><figure>${img(i.fotoFim,i.nome+": fim")}<figcaption>Fim</figcaption></figure></div>`;
+    return `<div class="photos one"><figure>${img(i.foto,i.nome)}<figcaption>Execução</figcaption></figure></div>`;
+  }
+  if(LIB[id]){const a=exArt(id,mode);return mode?a:a+`<div class="cap">${LIB[id].single?"<span>Posição correta</span>":"<span>Início</span><span>Fim</span>"}</div>`}
+  return mode?ICON_EX:`<div class="photos one"><figure>${ICON_EX}<figcaption>Sem foto ainda</figcaption></figure></div>`;
+}
+function foodSvg(id){const i=foodInfo(id);if(i.foto)return img(i.foto,i.nome);if(FOODS[id])return `<svg viewBox="0 0 48 48" aria-hidden="true">${FOODS[id].svg}</svg>`;return ICON_FOOD}
+const fName=id=>foodInfo(id).nome;
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const first=n=>String(n||"").replace(/\s*\(.*\)/,"").split(" ")[0];
+function setPath(o,p,v){const k=p.split(".");let t=o;for(let i=0;i<k.length-1;i++)t=t[k[i]];t[k[k.length-1]]=v}
+function when(ts){if(!ts)return "";const d=new Date(ts),n=new Date();const hm=d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});return d.toDateString()===n.toDateString()?`hoje às ${hm}`:`em ${d.toLocaleDateString("pt-BR")}`}
+function toast(m){const r=$("#toast-root");r.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>r.innerHTML="",2800)}
+const mins=t=>Math.max(10,Math.round(t.ex.reduce((s,x)=>s+(parseInt(x.s)||3)*2.5,0)/5)*5);
+const groups=t=>[...new Set(t.ex.map(x=>exInfo(x.e).grupo).filter(Boolean))];
+const isMobile=()=>matchMedia("(max-width: 980px)").matches;
+
+/* ---------- Demo data (only when the shared store is unavailable) ---------- */
+function demoAluna(){return {id:"ana-exemplo",nome:"Ana (exemplo)",objetivo:"Ganho de massa e definição",atualizadoEm:Date.now(),
+  treinos:[{id:"A",nome:"Inferiores",ex:[{id:"a1",e:"agachamento",s:"4",r:"10–12",c:"20 kg",o:""},{id:"a2",e:"afundo",s:"3",r:"12 cada perna",c:"6 kg",o:"Use halteres nas mãos"},{id:"a3",e:"elevacao",s:"4",r:"15",c:"—",o:""},{id:"a4",e:"prancha",s:"3",r:"40 s",c:"—",o:""}]},
+    {id:"B",nome:"Superiores",ex:[{id:"b1",e:"supino",s:"4",r:"10",c:"15 kg",o:""},{id:"b2",e:"puxada",s:"4",r:"12",c:"30 kg",o:""},{id:"b3",e:"remada",s:"3",r:"12",c:"15 kg",o:""},{id:"b4",e:"desenvolvimento",s:"3",r:"12",c:"6 kg",o:""},{id:"b5",e:"rosca",s:"3",r:"12",c:"5 kg",o:"Descanso de 60 s entre séries"}]}],
+  dieta:[{id:"m1",nome:"Café da manhã",hora:"07:00",itens:[{f:"ovo",q:"2 unidades"},{f:"pao",q:"1 fatia"},{f:"banana",q:"1 unidade"}]},
+    {id:"m2",nome:"Almoço",hora:"12:30",itens:[{f:"arroz",q:"4 colheres"},{f:"feijao",q:"1 concha"},{f:"frango",q:"120 g"},{f:"salada",q:"à vontade"}]},
+    {id:"m3",nome:"Lanche",hora:"16:00",itens:[{f:"iogurte",q:"1 pote"},{f:"aveia",q:"2 colheres"}]},
+    {id:"m4",nome:"Jantar",hora:"20:00",itens:[{f:"peixe",q:"120 g"},{f:"batata",q:"100 g"},{f:"salada",q:"à vontade"}]}]}}
+
+/* ---------- State ---------- */
+const todayIdx=(new Date().getDay()+6)%7; // 0 = segunda
+const S={live:false,db:null,alunos:[demoAluna()],prog:{},route:"home",
+  aSel:"ana-exemplo",wday:todayIdx,tDay:0,detail:null,detailOpen:false,
+  selP:"ana-exemplo",draft:null,dirty:false,pTab:"treino",pDay:0,adding:false,sheet:null,
+  lib:{},local:{},assets:null,libTab:"ex",ed:null};
+S.draft=clone(S.alunos[0]);
+const byId=id=>S.alunos.find(a=>a.id===id);
+const aluna=()=>byId(S.aSel)||S.alunos[0];
+const treinoDoDia=(a,wd)=>wd===6||!a||!a.treinos.length?null:a.treinos[wd%a.treinos.length];
+
+/* ---------- Navigation ---------- */
+function renderNav(){
+  $("#side-nav").innerHTML=NAV.map(([k,n],i)=>(i===3?`<div class="side-sep" style="margin-top:14px">Área do personal</div>`:"")+`<button data-act="go" data-r="${k}" ${S.route===k?'aria-current="page"':""}>${I[k]}<span>${n}</span></button>`).join("");
+  $("#dock").innerHTML=NAV.map(([k,n])=>`<button data-act="go" data-r="${k}" aria-label="${n}" ${S.route===k?'aria-current="page"':""}>${I[k]}</button>`).join("");
+}
+function render(){renderNav();({home:rHome,treino:rTreino,dieta:rDieta,personal:rPersonal,biblioteca:rLib})[S.route]();}
+
+function whoBox(a){
+  return `<div class="who glass"><label for="a-sel">Entrar como</label><select id="a-sel">${S.alunos.map(x=>`<option value="${esc(x.id)}" ${x.id===a.id?"selected":""}>${esc(x.nome)}</option>`).join("")}</select><span class="avatar">${esc(first(a.nome).slice(0,1).toUpperCase())}</span></div>`;
+}
+function noAluna(){return `<div class="empty">Assim que o personal cadastrar e salvar um plano, ele aparece aqui.</div>`}
+
+/* ---------- Home ---------- */
+function rHome(){
+  const a=aluna(), m=$("#main");
+  if(!a){m.innerHTML=noAluna();return}
+  const h=new Date().getHours(), greet=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+  const mon=new Date(); mon.setDate(mon.getDate()-todayIdx);
+  const wd=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+  const t=treinoDoDia(a,S.wday), done=S.prog[a.id]||{};
+  let out=`<div class="head"><div class="hello"><h1>${greet}, <b>${esc(first(a.nome))}!</b></h1><p>Plano atualizado pelo seu personal ${esc(when(a.atualizadoEm))}</p></div>${whoBox(a)}</div>`;
+  out+=`<section style="display:flex;flex-direction:column;gap:12px"><div class="sec-h"><h2>Plano da semana</h2><small>${a.objetivo?esc(a.objetivo):""}</small></div><div class="week">`;
+  out+=wd.map((d,i)=>{const dt=new Date(mon);dt.setDate(mon.getDate()+i);const tt=treinoDoDia(a,i);return `<button class="day" data-act="wday" data-i="${i}" aria-pressed="${i===S.wday}"><span>${d}</span><b>${dt.getDate()}</b><em>${tt?esc(tt.id):"—"}</em></button>`}).join("");
+  out+=`</div></section>`;
+  if(t){
+    out+=`<section class="hero"><div class="art">${exSvg((t.ex[0]||{}).e,"hero")}</div><div class="in"><span class="tag">Treino ${esc(t.id)}${S.wday===todayIdx?" · hoje":""}</span><h2>${esc(t.nome)}<br><b>${esc(groups(t).slice(0,2).join(" e ")||"Treino")}</b></h2>
+      <div class="chips"><span class="hchip">${I.clock}${mins(t)} min</span><span class="hchip">${I.list}${t.ex.length} exercícios</span></div>
+      <div class="go"><button class="btn-go" data-act="start" data-i="${a.treinos.indexOf(t)}"><i>→</i>Começar treino</button><button class="btn-ghost" data-act="go" data-r="dieta">Ver dieta</button></div></div></section>`;
+  } else {
+    out+=`<section class="hero"><div class="in" style="max-width:100%"><span class="tag">Domingo</span><h2>Dia de <b>descanso</b></h2><p style="margin:0;opacity:.85;max-width:40ch">Recuperação também faz parte do treino. Hidrate-se e siga a dieta.</p><div class="go"><button class="btn-ghost" data-act="go" data-r="dieta">Ver dieta</button></div></div></section>`;
+  }
+  const tt=t||a.treinos[0]; const n=tt?tt.ex.filter(x=>done[x.id]).length:0, tot=tt?tt.ex.length:0;
+  const nowHM=new Date().toTimeString().slice(0,5); const meals=[...a.dieta].sort((x,y)=>(x.hora||"").localeCompare(y.hora||""));
+  const nm=meals.find(x=>(x.hora||"")>=nowHM)||meals[0];
+  out+=`<div class="grid2"><div class="card glass"><span class="k">Progresso do treino</span><div class="big"><b>${n}</b> / ${tot}</div><div class="bar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></div><span style="color:var(--ink-2);font-size:14px">${tot&&n===tot?"Treino concluído. Mandou bem!":"exercícios marcados como feitos"}</span></div>`;
+  out+=`<div class="card glass"><span class="k">Próxima refeição</span>${nm?`<div class="next"><span class="fi">${foodSvg((nm.itens[0]||{}).f)}</span><div><div class="big" style="font-size:26px"><b>${esc(nm.hora)}</b></div><span style="color:var(--ink-2)">${esc(nm.nome)} · ${nm.itens.length} itens</span></div></div>`:`<span style="color:var(--ink-2)">Dieta ainda não montada.</span>`}</div></div>`;
+  out+=`<section style="display:flex;flex-direction:column;gap:12px"><div class="sec-h"><h2>Seus treinos</h2><small>${a.treinos.length} no plano</small></div><div class="plans">`;
+  out+=a.treinos.map((x,i)=>`<button class="plan" data-act="start" data-i="${i}"><div class="art">${exSvg((x.ex[0]||{}).e,"card")}</div><div class="chips"><span>${mins(x)} min</span><span>${x.ex.length} exercícios</span></div><strong>Treino ${esc(x.id)} · ${esc(x.nome)}</strong></button>`).join("");
+  out+=`</div></section>`;
+  m.innerHTML=out;
+}
+
+/* ---------- Treino ---------- */
+function rTreino(){
+  const a=aluna(), m=$("#main");
+  if(!a){m.innerHTML=noAluna();return}
+  if(S.tDay>=a.treinos.length)S.tDay=0;
+  const t=a.treinos[S.tDay], done=S.prog[a.id]||{};
+  let out=`<div class="head"><div class="hello"><h1>Seu <b>treino</b></h1><p>Toque em um exercício para ver como fazer.</p></div>${whoBox(a)}</div>`;
+  out+=`<div class="dayseg">${a.treinos.map((x,i)=>`<button class="pill" data-act="tDay" data-i="${i}" aria-pressed="${i===S.tDay}">Treino ${esc(x.id)} · ${esc(x.nome)}</button>`).join("")}</div>`;
+  if(!t||!t.ex.length){m.innerHTML=out+`<div class="empty">Seu personal ainda não adicionou exercícios neste treino.</div>`;return}
+  if(!S.detail||!t.ex.some(x=>x.id===S.detail))S.detail=t.ex[0].id;
+  const n=t.ex.filter(x=>done[x.id]).length;
+  out+=`<div class="split"><div style="display:flex;flex-direction:column;gap:18px;min-width:0">`;
+  out+=`<section class="hero" style="min-height:200px"><div class="art">${exSvg(t.ex[0].e,"hero")}</div><div class="in"><span class="tag">${esc(groups(t).join(" · "))}</span><h2>Treino ${esc(t.id)}<br><b>${esc(t.nome)}</b></h2><div class="chips"><span class="hchip">${I.clock}${mins(t)} min</span><span class="hchip">${I.list}${n}/${t.ex.length} feitos</span></div></div></section>`;
+  out+=`<div class="sec-h"><h2>Plano do treino</h2><small>${t.ex.length} exercícios</small></div><div class="list">`;
+  out+=t.ex.map((x,i)=>{const Lb=exInfo(x.e);return `<button class="ex-row" data-act="detail" data-id="${esc(x.id)}" aria-current="${!isMobile()&&x.id===S.detail}"><span class="n">${i+1}</span><span class="thumb">${exSvg(x.e,"thumb")}</span><span><strong>${esc(Lb.nome)}</strong><small>${esc(x.s)} séries · ${esc(x.r)} reps${x.c&&x.c!=="—"?" · "+esc(x.c):""}</small></span><span class="st ${done[x.id]?"ok":""}" aria-label="${done[x.id]?"Feito":"Pendente"}">✓</span></button>`}).join("");
+  out+=`</div></div>`;
+  const x=t.ex.find(e=>e.id===S.detail), Lb=exInfo(x.e), ok=!!done[x.id];
+  const nm=Lb.nome.split(" "), last=nm.length>1?nm.pop():"";
+  out+=`<div class="detail-wrap" data-open="${S.detailOpen}"><button class="back" data-act="closeDetail">← Voltar</button><article class="detail glass">
+    <div class="fig">${exSvg(x.e)}</div>
+    <div class="body"><span class="lbl">${esc(Lb.grupo)}</span><h3>${last?esc(nm.join(" "))+" <b>"+esc(last)+"</b>":"<b>"+esc(nm[0])+"</b>"}</h3>
+    <div class="nums"><div><b>${esc(x.s)}</b><small>Séries</small></div><div><b>${esc(x.r)}</b><small>Repetições</small></div><div><b>${esc(x.c||"—")}</b><small>Carga</small></div></div>
+    <span class="lbl">Como fazer</span><ol class="how">${(Lb.dicas||[]).map(d=>`<li>${esc(d)}</li>`).join("")}</ol>
+    ${x.o?`<div class="note"><b>Recado do personal</b>${esc(x.o)}</div>`:""}
+    <button class="btn-main ${ok?"ok":""}" data-act="toggleDone" data-id="${esc(x.id)}" aria-pressed="${ok}">${ok?"✓ Exercício feito":"Marcar como feito"}</button></div></article></div>`;
+  out+=`</div>`;
+  m.innerHTML=out;
+}
+
+/* ---------- Dieta ---------- */
+function rDieta(){
+  const a=aluna(), m=$("#main");
+  if(!a){m.innerHTML=noAluna();return}
+  const meals=[...a.dieta].sort((x,y)=>(x.hora||"").localeCompare(y.hora||""));
+  const nowHM=new Date().toTimeString().slice(0,5); const nm=meals.find(x=>(x.hora||"")>=nowHM);
+  const tot=meals.reduce((s,x)=>s+x.itens.length,0);
+  const pics=[...new Set(meals.flatMap(x=>x.itens.map(i=>i.f)))].slice(0,3);
+  let out=`<div class="head"><div class="hello"><h1>Sua <b>dieta</b></h1><p>Montada pelo seu personal para ${esc(a.objetivo?a.objetivo.toLowerCase():"o seu objetivo")}.</p></div>${whoBox(a)}</div>`;
+  out+=`<section class="hero diet" style="min-height:210px"><div class="foodart">${pics.map(f=>`<span>${foodSvg(f)}</span>`).join("")}</div><div class="in"><span class="tag">Plano alimentar</span><h2>Comida de verdade,<br><b>resultado real</b></h2><p style="margin:0;opacity:.85">Siga os horários e as quantidades de cada refeição.</p></div></section>`;
+  out+=`<div class="stats glass"><div><b>${meals.length}</b><small>Refeições</small></div><div><b>${tot}</b><small>Alimentos</small></div><div><b>${nm?esc(nm.hora):"—"}</b><small>Próxima</small></div></div>`;
+  out+=`<div class="sec-h"><h2>Refeições do dia</h2></div>`;
+  out+=meals.length?`<div class="meals">${meals.map(x=>`<article class="meal glass"><div class="meal-h"><strong>${esc(x.nome)}</strong><span class="time ${nm&&nm.id===x.id?"now":""}">${esc(x.hora)}</span></div>${x.itens.map(it=>`<div class="food"><span class="fi">${foodSvg(it.f)}</span><div><strong>${esc(fName(it.f))}</strong><span>${esc(it.q)}</span></div></div>`).join("")||`<span style="color:var(--ink-2)">Sem alimentos ainda.</span>`}</article>`).join("")}</div>`:`<div class="empty">Sua dieta ainda não foi montada.</div>`;
+  m.innerHTML=out;
+}
+
+/* ---------- Personal ---------- */
+function rPersonal(){
+  const m=$("#main"), d=S.draft;
+  let out=`<div class="head"><div class="hello"><h1>Área do <b>personal</b></h1><p>Monte o treino e a dieta. Ao salvar, o plano aparece no app da aluna na hora.</p></div></div>`;
+  out+=`<div class="dayseg">${S.alunos.map(a=>`<button class="pill" data-act="selP" data-id="${esc(a.id)}" aria-pressed="${a.id===S.selP}">${esc(a.nome)}</button>`).join("")}<button class="pill add" data-act="addAluna">+ Nova aluna</button></div>`;
+  if(S.adding)out+=`<div class="newal"><input class="in" id="new-name" placeholder="Nome da aluna" aria-label="Nome da nova aluna"><button class="btn-main" data-act="createAluna" style="padding:10px 20px">Criar</button></div>`;
+  if(!d){m.innerHTML=out+`<div class="empty">Cadastre sua primeira aluna para montar o plano dela.</div>`;return}
+  const done=S.prog[S.selP]||{};
+  out+=`<div class="pgrid"><section class="panel glass">`;
+  out+=`<label class="field"><span class="lbl">Objetivo</span><input class="in" id="p-obj" data-f="objetivo" value="${esc(d.objetivo)}" placeholder="Ex.: emagrecimento"></label>`;
+  out+=`<div class="tabs glass"><button data-act="pTab" data-v="treino" aria-pressed="${S.pTab==="treino"}">Treino</button><button data-act="pTab" data-v="dieta" aria-pressed="${S.pTab==="dieta"}">Dieta</button></div>`;
+  if(S.pTab==="treino"){
+    if(S.pDay>=d.treinos.length)S.pDay=0;
+    out+=`<div class="dayseg">${d.treinos.map((t,i)=>`<button class="pill" data-act="pDay" data-i="${i}" aria-pressed="${i===S.pDay}">Treino ${esc(t.id)}</button>`).join("")}<button class="pill add" data-act="addDay">+ Treino</button></div>`;
+    const t=d.treinos[S.pDay];
+    if(t){
+      out+=`<div style="display:flex;gap:8px"><input class="in big" id="p-day" data-f="treinos.${S.pDay}.nome" value="${esc(t.nome)}" placeholder="Nome do treino" aria-label="Nome do treino">${d.treinos.length>1?`<button class="pill" data-act="delDay">Remover</button>`:""}</div>`;
+      out+=t.ex.map((x,i)=>{const Lb=exInfo(x.e);const p=`treinos.${S.pDay}.ex.${i}`;return `<div class="ed"><span class="thumb">${exSvg(x.e,"thumb")}</span><div style="min-width:0"><div class="nm">${esc(Lb.nome)}${done[x.id]?`<span class="done">✓ feito pela aluna</span>`:""}</div>
+        <div class="g3"><label class="field"><span class="lbl">Séries</span><input class="in" id="f-${x.id}-s" data-f="${p}.s" value="${esc(x.s)}"></label><label class="field"><span class="lbl">Reps</span><input class="in" id="f-${x.id}-r" data-f="${p}.r" value="${esc(x.r)}"></label><label class="field"><span class="lbl">Carga</span><input class="in" id="f-${x.id}-c" data-f="${p}.c" value="${esc(x.c)}"></label></div>
+        <input class="in obs" id="f-${x.id}-o" data-f="${p}.o" value="${esc(x.o)}" placeholder="Recado para a aluna (opcional)" aria-label="Recado"></div>
+        <button class="x" data-act="delEx" data-i="${i}" aria-label="Remover ${esc(Lb.nome)}">×</button></div>`}).join("");
+      out+=`<button class="add" data-act="pickEx">+ Adicionar exercício</button>`;
+    }
+  } else {
+    out+=d.dieta.map((ml,mi)=>`<div class="meal-ed"><div class="mh"><input class="in big" id="m-${ml.id}-n" data-f="dieta.${mi}.nome" value="${esc(ml.nome)}" aria-label="Nome da refeição"><input class="in" type="time" id="m-${ml.id}-h" data-f="dieta.${mi}.hora" value="${esc(ml.hora)}" aria-label="Horário"><button class="x" data-act="delMeal" data-i="${mi}" aria-label="Remover refeição">×</button></div>
+      ${ml.itens.map((it,ii)=>`<div class="frow"><span class="fi">${foodSvg(it.f)}</span><span style="font-weight:600">${esc(fName(it.f))}</span><input class="in" id="m-${ml.id}-${ii}" data-f="dieta.${mi}.itens.${ii}.q" value="${esc(it.q)}" aria-label="Quantidade"><button class="x" data-act="delFood" data-m="${mi}" data-i="${ii}" aria-label="Remover alimento">×</button></div>`).join("")}
+      <button class="add" data-act="pickFood" data-m="${mi}" style="padding:9px">+ Alimento</button></div>`).join("");
+    out+=`<button class="add" data-act="addMeal">+ Refeição</button>`;
+  }
+  out+=`</section>`;
+  // preview of what the student sees (saved version)
+  const sv=byId(S.selP); const st=sv&&sv.treinos[Math.min(S.pDay,sv.treinos.length-1)];
+  out+=`<aside class="panel glass"><span class="lbl">Como a aluna vê agora</span>`;
+  if(!sv||sv._novo)out+=`<div class="empty">Salve para enviar o primeiro plano.</div>`;
+  else if(S.pTab==="treino"&&st)out+=`<strong style="font-size:18px">Treino ${esc(st.id)} · ${esc(st.nome)}</strong><div class="list">${st.ex.map((x,i)=>`<div class="ex-row" style="grid-template-columns:22px 56px minmax(0,1fr) 28px"><span class="n">${i+1}</span><span class="thumb" style="width:56px;height:44px">${exSvg(x.e,"thumb")}</span><span><strong style="font-size:15px">${esc(exInfo(x.e).nome)}</strong><small>${esc(x.s)}×${esc(x.r)}${x.c&&x.c!=="—"?" · "+esc(x.c):""}</small></span><span class="st ${done[x.id]?"ok":""}">✓</span></div>`).join("")||`<span style="color:var(--ink-2)">Sem exercícios.</span>`}</div>`;
+  else out+=[...sv.dieta].sort((x,y)=>(x.hora||"").localeCompare(y.hora||"")).map(x=>`<div class="meal-h"><strong style="font-size:15px">${esc(x.nome)}</strong><span class="time">${esc(x.hora)}</span></div><div style="color:var(--ink-2);font-size:14px;margin-top:-8px">${x.itens.map(i=>esc(fName(i.f))).join(", ")||"Sem alimentos"}</div>`).join("");
+  out+=`<span style="font-size:13px;color:var(--ink-3)">${sv&&sv.atualizadoEm?"Última atualização "+esc(when(sv.atualizadoEm)):""}</span></aside></div>`;
+  out+=`<div class="savebar glass"><span id="save-msg"></span><button class="btn-main" id="save" data-act="save" style="padding:12px 22px">Salvar e enviar</button></div>`;
+  m.innerHTML=out; updateSave();
+}
+function updateSave(){
+  const b=$("#save"),s=$("#save-msg"); if(!b)return;
+  const sel=byId(S.selP); b.disabled=!S.dirty||!S.draft;
+  s.textContent=S.dirty?"Alterações ainda não enviadas":(sel&&sel.atualizadoEm?`Enviado ${when(sel.atualizadoEm)}`:"Nenhuma alteração");
+}
+function touch(){S.dirty=true;updateSave()}
+function resetDraft(){const a=byId(S.selP);S.draft=a?clone(a):null;if(S.draft)delete S.draft._novo;S.dirty=false}
+
+/* ---------- Picker ---------- */
+function renderSheet(){
+  const r=$("#sheet-root"); if(S.ed){renderEditor();return} if(!S.sheet){r.innerHTML="";return}
+  const ex=S.sheet.type==="ex";
+  const items=ex?exIds().map(id=>{const i=exInfo(id);return `<button data-act="pick" data-id="${esc(id)}"><span class="thumb">${exSvg(id,"thumb")}</span><b>${esc(i.nome)}</b><small>${esc(i.grupo)}</small></button>`})
+    :foodIds().map(id=>{const i=foodInfo(id);return `<button data-act="pick" data-id="${esc(id)}"><span class="fi">${foodSvg(id)}</span><b>${esc(i.nome)}</b><small>${esc(i.q)}</small></button>`});
+  items.unshift(`<button data-act="newFromPicker" style="border-style:dashed;justify-content:center;min-height:120px"><b>+ Criar novo</b><small>com a sua foto</small></button>`);
+  r.innerHTML=`<div class="sheet-bg" data-act="closeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="${ex?"Escolher exercício":"Escolher alimento"}"><div class="sheet-h"><h3>Escolher <b>${ex?"exercício":"alimento"}</b></h3><button class="x" data-act="closeSheet" aria-label="Fechar">×</button></div><div class="pick">${items.join("")}</div></div></div>`;
+}
+
+/* ---------- Biblioteca ---------- */
+function rLib(){
+  const m=$("#main"), ex=S.libTab==="ex";
+  let out=`<div class="head"><div class="hello"><h1>Sua <b>biblioteca</b></h1><p>Exercícios e alimentos com as suas fotos. O que você cadastra aqui fica salvo e pronto para usar nos planos.</p></div></div>`;
+  out+=`<div class="libbar"><div class="tabs glass"><button data-act="libTab" data-v="ex" aria-pressed="${ex}">Exercícios</button><button data-act="libTab" data-v="food" aria-pressed="${!ex}">Alimentos</button></div><button class="btn-main" data-act="newItem" style="padding:12px 20px">+ Novo ${ex?"exercício":"alimento"}</button></div>`;
+  if(!S.live)out+=`<div class="info">Modo demonstração: as fotos aparecem só nesta tela e não ficam salvas.</div>`;
+  else if(!S.assets)out+=`<div class="info">Nesta visualização dá para ver a biblioteca, mas enviar fotos é só para quem edita o app.</div>`;
+  const ids=ex?exIds():foodIds();
+  out+=`<div class="libgrid">${ids.map(id=>{const i=ex?exInfo(id):foodInfo(id);const badge=i.foto?"Sua foto":i.custom?"Sem foto":"";
+    return `<button class="libcard" data-act="editItem" data-k="${ex?"ex":"food"}" data-id="${esc(id)}"><span class="pic ${ex?"":"food"}">${ex?exSvg(id,"card"):foodSvg(id)}${badge?`<span class="badge">${badge}</span>`:""}</span><span class="b"><strong>${esc(i.nome)}</strong><small>${esc(ex?(i.grupo||"Sem grupo"):(i.q||""))}${i.custom?" · criado por você":""}</small></span></button>`}).join("")}</div>`;
+  m.innerHTML=out;
+}
+function openEditor(kind,id,addAfter){
+  const i=id?(kind==="ex"?exInfo(id):foodInfo(id)):null;
+  S.ed={kind,id:id||null,addAfter:addAfter||null,nome:i?i.nome:"",grupo:i?i.grupo||"":"",q:i?i.q||"":"",
+    dicas:kind==="ex"?[...((i&&i.dicas)||[]),"","",""].slice(0,3):[],foto:i?i.foto||null:null,fotoFim:i?i.fotoFim||null:null,
+    newA:null,newB:null,pA:null,pB:null,rmA:false,rmB:false,confirmDel:false,busy:false};
+  renderSheet(); setTimeout(()=>$("#ed-nome")?.focus(),0);
+}
+function closeEditor(){const e=S.ed;if(e)[e.pA,e.pB].forEach(u=>u&&URL.revokeObjectURL(u));S.ed=null;renderSheet()}
+function renderEditor(){
+  const e=S.ed, ex=e.kind==="ex", canUp=!!S.assets||!S.live;
+  const slot=(k,label)=>{const K=k.toUpperCase(),p=e["p"+K],cur=k==="a"?(e.rmA?null:e.foto):(e.rmB?null:e.fotoFim);
+    let view;
+    if(p)view=`<img class="ph" src="${p}" alt="Prévia da foto">`;
+    else if(cur)view=img(cur,"Foto atual");
+    else if(k==="a"&&ex&&LIB[e.id])view=exArt(e.id,"thumb");
+    else if(k==="a"&&!ex&&FOODS[e.id])view=`<svg viewBox="0 0 48 48" style="width:50%;height:50%" aria-hidden="true">${FOODS[e.id].svg}</svg>`;
+    else view=`<span>Nenhuma foto ainda</span>`;
+    const has=!!(p||cur);
+    return `<div class="slot"><span class="lbl">${label}</span><div class="pv">${view}</div><div class="btns">${canUp?`<label class="btn-sm">${has?"Trocar foto":"Escolher foto"}<input type="file" class="vh" id="ed-f${k}" accept="image/jpeg,image/png,image/webp"></label>`:""}${has?`<button class="btn-sm danger" data-act="edRm" data-s="${k}">Remover</button>`:""}</div></div>`};
+  const grupos=[...new Set(exIds().map(x=>exInfo(x).grupo).filter(Boolean))];
+  const built=e.id&&(ex?LIB[e.id]:FOODS[e.id]);
+  let f=`<label class="field"><span class="lbl">Nome</span><input class="in big" id="ed-nome" data-e="nome" value="${esc(e.nome)}" placeholder="${ex?"Ex.: Cadeira extensora":"Ex.: Tapioca"}"></label>`;
+  f+=ex?`<label class="field"><span class="lbl">Grupo muscular</span><input class="in" id="ed-grupo" data-e="grupo" list="ed-grupos" value="${esc(e.grupo)}" placeholder="Ex.: Pernas"><datalist id="ed-grupos">${grupos.map(g=>`<option value="${esc(g)}">`).join("")}</datalist></label>`
+       :`<label class="field"><span class="lbl">Quantidade padrão</span><input class="in" id="ed-q" data-e="q" value="${esc(e.q)}" placeholder="Ex.: 100 g"></label>`;
+  f+=`<div class="slots">${ex?slot("a","Foto da posição inicial")+slot("b","Foto da posição final (opcional)"):slot("a","Foto do alimento")}</div>`;
+  if(!canUp)f+=`<div class="info">Enviar fotos é só para quem edita o app.</div>`;
+  if(ex)f+=`<div class="field"><span class="lbl">Como fazer (aparece para a aluna)</span>${e.dicas.map((d,i)=>`<input class="in" id="ed-d${i}" data-e="dicas.${i}" value="${esc(d)}" placeholder="Passo ${i+1}">`).join("")}</div>`;
+  const del=e.id&&!built?`<button class="btn-sm danger" data-act="edDel">${e.confirmDel?"Confirmar exclusão":"Excluir"}</button>`:"";
+  f+=`<div class="foot">${del}<div class="r"><button class="btn-sm" data-act="closeSheet">Cancelar</button><button class="btn-main" data-act="edSave" style="padding:11px 22px" ${e.busy?"disabled":""}>${e.busy?"Salvando…":"Salvar"}</button></div></div>`;
+  $("#sheet-root").innerHTML=`<div class="sheet-bg" data-act="closeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="${e.id?"Editar":"Novo"} ${ex?"exercício":"alimento"}"><div class="sheet-h"><h3>${e.id?"Editar":"Novo"} <b>${ex?"exercício":"alimento"}</b></h3><button class="x" data-act="closeSheet" aria-label="Fechar">×</button></div>${f}</div></div>`;
+}
+async function prep(file){
+  if(!file)return null;
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast("Use uma foto JPG, PNG ou WebP.");return null}
+  try{
+    const bmp=await createImageBitmap(file), max=1600, sc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    if(sc===1&&file.size<3e6)return file;
+    const c=document.createElement("canvas");c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    const type=file.type==="image/png"?"image/png":"image/jpeg";
+    return await new Promise(r=>c.toBlob(b=>r(b||file),type,.86));
+  }catch(err){return file}
+}
+const msgUp=err=>({too_large:"A foto é grande demais. Use uma imagem de até 20 MB.",unsupported_type:"Formato não aceito. Use JPG, PNG ou WebP.",quota_or_state:"O espaço para fotos acabou. Remova fotos que não usa mais.",rate_limited:"Muitos envios seguidos. Espere um pouco e tente de novo.",invalid_argument:"Você não tem permissão para salvar na biblioteca.",not_granted:"Enviar fotos é só para quem edita o app."}[err&&err.code]||"Não foi possível salvar. Tente de novo em instantes.");
+async function saveItem(){
+  const e=S.ed; if(!e||e.busy)return;
+  const nome=e.nome.trim(); if(!nome){toast("Dê um nome para o item.");return}
+  e.busy=true; renderSheet();
+  const ex=e.kind==="ex", id=e.id||("c-"+uid()), prev=S.lib[id]||{};
+  try{
+    const up=async b=>{if(S.assets){const r=await S.assets.upload(b,{type:b.type||"image/jpeg"});return r.id}const lid="local-"+uid();S.local[lid]=URL.createObjectURL(b);return lid};
+    let foto=e.rmA?null:e.foto, fotoFim=e.rmB?null:e.fotoFim;
+    if(e.newA)foto=await up(e.newA);
+    if(e.newB)fotoFim=await up(e.newB);
+    const data={tipo:e.kind,nome,foto:foto||null,atualizadoEm:Date.now()};
+    if(ex){data.grupo=e.grupo.trim();data.dicas=e.dicas.map(s=>s.trim()).filter(Boolean);data.fotoFim=fotoFim||null}
+    else data.q=e.q.trim();
+    if(S.live)await S.db.doc("biblioteca/"+id).set(data);
+    S.lib[id]=data;
+    if(S.assets)for(const old of [prev.foto,prev.fotoFim])if(old&&old!==data.foto&&old!==data.fotoFim&&!String(old).startsWith("local-"))S.assets.delete(old).catch(()=>{});
+    const after=e.addAfter; closeEditor();
+    if(after&&S.draft){
+      if(after.type==="ex")S.draft.treinos[S.pDay].ex.push({id:uid(),e:id,s:"3",r:"12",c:"",o:""});
+      else S.draft.dieta[after.m].itens.push({f:id,q:data.q||"1 porção"});
+      touch();
+    }
+    render(); toast(after?"Salvo na biblioteca e adicionado ao plano.":"Salvo na biblioteca.");
+  }catch(err){e.busy=false;renderSheet();toast(msgUp(err))}
+}
+async function delItem(){
+  const e=S.ed, id=e.id;
+  const inPlan=a=>a&&(a.treinos.some(t=>t.ex.some(x=>x.e===id))||a.dieta.some(m=>m.itens.some(i=>i.f===id)));
+  if(S.alunos.some(inPlan)||inPlan(S.draft)){toast("Este item está em um plano. Tire dos planos antes de excluir.");return}
+  if(!e.confirmDel){e.confirmDel=true;renderSheet();return}
+  const prev=S.lib[id]||{};
+  try{
+    if(S.live)await S.db.doc("biblioteca/"+id).delete();
+    delete S.lib[id];
+    if(S.assets)for(const old of [prev.foto,prev.fotoFim])if(old&&!String(old).startsWith("local-"))S.assets.delete(old).catch(()=>{});
+    closeEditor(); render(); toast("Item excluído da biblioteca.");
+  }catch(err){toast("Não foi possível excluir. Tente de novo.")}
+}
+
+/* ---------- Actions ---------- */
+async function save(){
+  if(!S.draft)return;
+  const body=clone(S.draft); body.atualizadoEm=Date.now(); const id=body.id; delete body.id; delete body._novo;
+  const nome=first(body.nome); $("#save").disabled=true;
+  try{
+    if(S.live)await S.db.doc("alunos/"+id).set(body);
+    else{const i=S.alunos.findIndex(a=>a.id===id);const full={id,...body};if(i<0)S.alunos.push(full);else S.alunos[i]=full}
+    const i=S.alunos.findIndex(a=>a.id===id); if(i>=0)S.alunos[i]={id,...body};
+    S.dirty=false; S.aSel=id; resetDraft(); render(); toast(`Enviado. Já aparece no app de ${nome}.`);
+  }catch(e){updateSave();toast(e&&e.code==="invalid_argument"?"Você não tem permissão para salvar neste app.":"Não foi possível salvar. Tente de novo em instantes.")}
+}
+async function toggleDone(xid){
+  const id=aluna().id, f={...(S.prog[id]||{})};
+  if(f[xid])delete f[xid]; else f[xid]=true;
+  S.prog[id]=f; render();
+  if(S.live){try{await S.db.doc("progresso/"+id).set({feitos:f})}catch(e){toast("Não foi possível registrar. Tente de novo.")}}
+}
+function createAluna(){
+  const nome=(($("#new-name")||{}).value||"").trim(); if(!nome){toast("Digite o nome da aluna.");return}
+  const id=nome.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30)+"-"+uid().slice(0,4);
+  const a={id,nome,objetivo:"",atualizadoEm:0,treinos:[{id:"A",nome:"Treino A",ex:[]}],dieta:[{id:uid(),nome:"Café da manhã",hora:"07:00",itens:[]}]};
+  S.alunos.push({...a,_novo:true}); S.adding=false; S.selP=id; S.draft=clone(a); S.dirty=true; S.pTab="treino"; S.pDay=0;
+  render(); toast("Monte o plano e toque em Salvar e enviar.");
+}
+function pick(id){
+  const d=S.draft;
+  if(S.sheet.type==="ex")d.treinos[S.pDay].ex.push({id:uid(),e:id,s:"3",r:"12",c:"",o:""});
+  else d.dieta[S.sheet.m].itens.push({f:id,q:foodInfo(id).q||"1 porção"});
+  S.sheet=null; renderSheet(); touch(); render();
+}
+function go(r){S.route=r;S.detailOpen=false;render();window.scrollTo({top:0})}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-act]"); if(!t)return;
+  const act=t.dataset.act, d=S.draft;
+  if(act==="closeSheet"){if(e.target!==t&&!t.classList.contains("x"))return;if(S.ed){closeEditor();return}S.sheet=null;renderSheet();return}
+  switch(act){
+    case "go": go(t.dataset.r); break;
+    case "wday": S.wday=+t.dataset.i; render(); break;
+    case "start": S.tDay=+t.dataset.i; S.detail=null; go("treino"); break;
+    case "tDay": S.tDay=+t.dataset.i; S.detail=null; render(); break;
+    case "detail": S.detail=t.dataset.id; S.detailOpen=true; render(); if(!isMobile())document.querySelector(".detail")?.scrollIntoView({block:"nearest"}); break;
+    case "closeDetail": S.detailOpen=false; render(); break;
+    case "toggleDone": toggleDone(t.dataset.id); break;
+    case "selP": if(S.dirty&&t.dataset.id!==S.selP){toast("Salve as alterações antes de trocar de aluna.");return} S.selP=t.dataset.id; S.pDay=0; resetDraft(); render(); break;
+    case "addAluna": if(S.dirty){toast("Salve as alterações antes de criar outra aluna.");return} S.adding=!S.adding; render(); if(S.adding)$("#new-name")?.focus(); break;
+    case "createAluna": createAluna(); break;
+    case "pTab": S.pTab=t.dataset.v; render(); break;
+    case "pDay": S.pDay=+t.dataset.i; render(); break;
+    case "addDay": {const Lt=String.fromCharCode(65+d.treinos.length); d.treinos.push({id:Lt,nome:"Treino "+Lt,ex:[]}); S.pDay=d.treinos.length-1; touch(); render(); break}
+    case "delDay": d.treinos.splice(S.pDay,1); d.treinos.forEach((x,i)=>x.id=String.fromCharCode(65+i)); S.pDay=0; touch(); render(); break;
+    case "delEx": d.treinos[S.pDay].ex.splice(+t.dataset.i,1); touch(); render(); break;
+    case "pickEx": S.sheet={type:"ex"}; renderSheet(); break;
+    case "pickFood": S.sheet={type:"food",m:+t.dataset.m}; renderSheet(); break;
+    case "pick": pick(t.dataset.id); break;
+    case "delFood": d.dieta[+t.dataset.m].itens.splice(+t.dataset.i,1); touch(); render(); break;
+    case "delMeal": d.dieta.splice(+t.dataset.i,1); touch(); render(); break;
+    case "addMeal": d.dieta.push({id:uid(),nome:"Nova refeição",hora:"10:00",itens:[]}); touch(); render(); break;
+    case "save": save(); break;
+    case "libTab": S.libTab=t.dataset.v; render(); break;
+    case "newItem": openEditor(S.libTab,null); break;
+    case "editItem": openEditor(t.dataset.k,t.dataset.id); break;
+    case "newFromPicker": {const after={...S.sheet}; S.sheet=null; openEditor(after.type,null,after); break}
+    case "edRm": {const K=t.dataset.s.toUpperCase(); if(S.ed["p"+K])URL.revokeObjectURL(S.ed["p"+K]); S.ed["p"+K]=null; S.ed["new"+K]=null; S.ed["rm"+K]=true; renderSheet(); break}
+    case "edSave": saveItem(); break;
+    case "edDel": delItem(); break;
+  }
+});
+document.addEventListener("input",e=>{const ds=e.target.dataset||{}; if(ds.f&&S.draft){setPath(S.draft,ds.f,e.target.value);touch()} if(ds.e&&S.ed)setPath(S.ed,ds.e,e.target.value)});
+document.addEventListener("change",async e=>{
+  if(e.target.id==="a-sel"){S.aSel=e.target.value;S.tDay=0;S.detail=null;render()}
+  if(/^ed-f[ab]$/.test(e.target.id)&&S.ed){const K=e.target.id.slice(-1).toUpperCase();const b=await prep(e.target.files[0]);if(!b||!S.ed)return;
+    if(S.ed["p"+K])URL.revokeObjectURL(S.ed["p"+K]); S.ed["new"+K]=b; S.ed["p"+K]=URL.createObjectURL(b); S.ed["rm"+K]=false; renderSheet()}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="new-name")createAluna(); if(e.key==="Escape"){if(S.ed){closeEditor()}else if(S.sheet){S.sheet=null;renderSheet()}else if(S.detailOpen){S.detailOpen=false;render()}}});
+
+document.getElementById("mlogo").innerHTML=document.getElementById("logo").innerHTML;
+render();
+
+/* ---------- Live sync ---------- */
+(async()=>{
+  const use=n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
+  const [db,assets]=await Promise.all([use("db"),use("assets")]);
+  if(!db)return;
+  S.db=db; S.live=true; S.assets=assets;
+  db.collection("biblioteca").onSnapshot(snap=>{
+    S.lib={}; snap.docs.forEach(d=>S.lib[d.id]=clone(d.data()));
+    if(S.route!=="personal"||!S.dirty)render();
+    if(S.sheet&&!S.ed)renderSheet();
+  });
+  const st=$("#status"); st.classList.add("live"); st.querySelector("span").textContent="Sincronizado";
+  db.collection("alunos").onSnapshot(snap=>{
+    const pending=S.alunos.filter(a=>a._novo&&!snap.docs.some(d=>d.id===a.id));
+    S.alunos=snap.docs.map(d=>({id:d.id,...clone(d.data())})).sort((a,b)=>a.nome.localeCompare(b.nome)).concat(pending);
+    if(!byId(S.selP))S.selP=S.alunos[0]?.id||null;
+    if(!byId(S.aSel))S.aSel=S.alunos[0]?.id||null;
+    if(!S.dirty)resetDraft();
+    if(S.route!=="personal"||!S.dirty)render(); else updateSave();
+  },()=>toast("A sincronização foi interrompida. Recarregue a página."));
+  db.collection("progresso").onSnapshot(snap=>{
+    S.prog={}; snap.docs.forEach(d=>S.prog[d.id]=(d.data().feitos)||{});
+    if(S.route!=="personal"||!S.dirty)render();
+  });
+})();
+</script>
+
+</body></html>
