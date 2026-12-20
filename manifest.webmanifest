@@ -1,0 +1,29 @@
+{
+  "name": "Evozep",
+  "short_name": "Evozep",
+  "description": "Sistema de treino e dieta entre personal e aluna.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1E2A37",
+  "theme_color": "#E4ECF3",
+  "icons": [
+    {
+      "src": "icons/app-v4-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/app-v4-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-v4-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
